@@ -1,0 +1,533 @@
+<!DOCT YPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tryfy Challenge - Can You Complete 100 Questions in 12 Minutes?</title>
+    <style>
+        :root {
+            --bg-color: #0B0B0F;
+            --card-bg: #15151E;
+            --text-color: #FFFFFF;
+            --subtext-color: #B8B8B8;
+            --accent-color: #00CC66;
+            --accent-dark: #00994C;
+            --accent-glow: rgba(0, 204, 102, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        p {
+            color: var(--subtext-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(11, 11, 15, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(0, 204, 102, 0.1), transparent 50%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+        
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            background-color: rgba(21, 21, 30, 0.7);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .step {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .step:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            text-align: center;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .testimonial-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-location {
+            color: var(--subtext-color);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--subtext-color);
+        }
+        
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            background: radial-gradient(circle at bottom left, rgba(0, 204, 102, 0.1), transparent 50%);
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-form {
+            max-width: 500px;
+            margin: 40px auto 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            color: var(--subtext-color);
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Try<span>fy</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Beat the <span style="color: #00CC66; font-weight: bold;">Tryfy Challenge</span>. Win $200 Instantly</h1>
+            <p>Can you complete 100 questions in 12 minutes? Only 1% in 100 players succeeds.</p>
+            <a href="#" class="btn btn-primary" id="start-challenge-btn"> Take the Challenge Now</a>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">🔥 How to Get Started</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Enter Your Details</h3>
+                    <p>Enter your Name & Email to unlock the challenge.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Human Verification</h3>
+                    <p>Complete a quick verification to confirm you're real.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Start the Challenge</h3>
+                    <p>You'll have 12 minutes to answer 100 random questions.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Your Score Instantly</h3>
+                    <p>Pass all questions and win up to $200 reward.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Join the Winners Board</h3>
+                    <p>Your name could be the next to appear on our leaderboard!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">🏆 Real Players. Real Results.</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">E</div>
+                        <div>
+                            <div class="testimonial-name">Emily Carter</div>
+                            <div class="testimonial-location">🇺🇸 United States</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        I completed the Tryfy Challenge and won $150 in less than 10 minutes! It's addictive and real.
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">L</div>
+                        <div>
+                            <div class="testimonial-name">Liam Rodriguez</div>
+                            <div class="testimonial-location">🇪🇸 Spain</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Finished with only 6 seconds left on the timer — and yes, I got $200. This is wild
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">S</div>
+                        <div>
+                            <div class="testimonial-name">Sophie Green</div>
+                            <div class="testimonial-location">🇬🇧 United Kingdom</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        This felt like a real game show! The timer got me sweating but it was so fun
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">A</div>
+                        <div>
+                            <div class="testimonial-name">Aiden Parker</div>
+                            <div class="testimonial-location">🇨🇦 Canada</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        Thought it was fake until I got my payout. Tryfy is 100% legit.,t    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta-section">
+        <div class="container">
+            <h2>🎯 Ready to Prove You're Smarter and Faster Than 99% of People?</h2>
+            <p>Enter your details to begin your verification and start the challenge instantly.</p>
+            <div class="cta-form">
+                <form id="challenge-form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" id="email" placeholder="Email" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submit-btn" style="width: 100%;">
+                        Start Challenge Now
+                    </button>
+                </form>
+                <div class="success-message" id="success-message">
+                    <p>✅ Thank you! Your information has been saved. Redirecting to the challenge...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-text">
+                ®️Tryfy Challenge is a skill-based contest. Rewards are given only to verified participants who complete the challenge successfully.
+                <br>© 2025 Tryfy. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get elements
+        const startChallengeBtn = document.getElementById('start-challenge-btn');
+        const challengeForm = document.getElementById('challenge-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const successMessage = document.getElementById('success-message');
+        const ctaSection = document.getElementById('cta-section');
+        
+        // YOUR GOOGLE SCRIPT URL - READY TO ROCK! 🚀
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1uctp0wkCilGf5AjKKNjXlhKu7msOsO6OFRBIvJFkPTB_41ERBM3sjYwMOPCSexZS/exec';
+        
+        // Redirect to CTA section when clicking the start challenge button
+        startChallengeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Scroll to the CTA section
+            ctaSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Form submission
+        challengeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<span class="loading"></span> Saving & Redirecting...';
+            submitBtn.disabled = true;
+            
+            // Send data to Google Sheets
+            saveToGoogleSheets(name, email);
+        });
+        
+        // Function to save data to Google Sheets - LET'S FUCKING GO! 🚀
+        function saveToGoogleSheets(name, email) {
+            // Create form data
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('timestamp', new Date().toISOString());
+            formData.append('source', 'Tryfy Challenge Website');
+            
+            console.log('🚀 Sending data to Google Sheets...', { name, email });
+            
+            // Send data to Google Sheets
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('✅ Response received:', response);
+                // Show success message
+                successMessage.style.display = 'block';
+                challengeForm.style.display = 'none';
+                
+                // Redirect after 1.5 seconds
+                setTimeout(() => {
+                    console.log('🎯 Redirecting to verification...');
+                    window.location.href = 'https://freecodewizard.blogspot.com/';
+                }, 1500);
+            })
+            .catch(error => {
+                console.error('❌ Error:', error);
+                // Fallback - redirect even if saving fails
+                alert('✅ Thank you! Redirecting to verification page...');
+                window.location.href = 'https://freecodewizard.blogspot.com/';
+            });
+        }
+        
+        // Log when page loads
+        console.log('🔥 Tryfy Challenge Website LOADED AND READY!');
+        console.log('📊 Google Sheets Integration: ACTIVE');
+        console.log('🎯 Script URL:', SCRIPT_URL);
+    </script>
+</body>
+</html>
